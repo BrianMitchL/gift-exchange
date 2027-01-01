@@ -2,7 +2,7 @@
   "include": ["src", "types"],
   "compilerOptions": {
     "target": "es2017",
-    "module": "es2020",
+    "module": "nodenext",
     "lib": ["es2017"],
     "declaration": true,
     "declarationDir": "dist",
@@ -13,11 +13,10 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "listEmittedFiles": false,
     "listFiles": false,
     "pretty": true,
-    "baseUrl": "./",
     "esModuleInterop": true,
     "noEmit": true
   }
