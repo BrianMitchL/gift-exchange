@@ -52,7 +52,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.3.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.3",
     "pretty-quick": "^4.2.2",
     "rimraf": "^6.1.7",
     "rollup": "^4.71.1",
