@@ -12,7 +12,7 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BrianMitchL/gift-exchange.git"
+    "url": "git+https://github.com/BrianMitchL/gift-exchange.git"
   },
   "type": "module",
   "main": "dist/giftexchange.cjs.js",
