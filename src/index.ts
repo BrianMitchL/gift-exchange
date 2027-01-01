@@ -79,8 +79,7 @@ export function validateMatches(
 export function calculate(
   people: Person[],
   exclusionsOrOptions?:
-    | { exclusions?: Exclusion[]; timeout?: number }
-    | Exclusion[],
+    { exclusions?: Exclusion[]; timeout?: number } | Exclusion[],
 ): Person[] {
   if (people.length < 2) {
     return people.slice(0);
