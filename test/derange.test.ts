@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { calculate, validateMatches, Exclusion, Person } from "../src";
+import {
+  calculate,
+  validateMatches,
+  type Exclusion,
+  type Person,
+} from "../src";
 
 const personArrayOfLength = (length: number): Person[] =>
   new Array(length).fill(true).map((_, i) => ({ name: "" + (i + 1) }));

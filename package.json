@@ -3,62 +3,55 @@
   "version": "4.0.5",
   "description": "A utility to generate pairs of names for a gift exchange.",
   "keywords": [
-    "gift",
     "exchange",
-    "secret",
-    "santa"
+    "gift",
+    "santa",
+    "secret"
   ],
-  "author": "Brian Mitchell <bman4789@gmail.com>",
   "license": "ISC",
+  "author": "Brian Mitchell <bman4789@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BrianMitchL/gift-exchange.git"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
-  "typings": "dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
-  "engines": {
-    "node": ">=24.11.0"
-  },
   "scripts": {
     "start": "tsdown --watch",
     "build": "tsdown",
-    "lint": "eslint \"**/*.ts\"",
-    "prettier": "prettier --write \"**/*.{js,mjs,ts,md,yml}\"",
-    "pretty-quick": "pretty-quick --staged",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.3.0",
-    "prettier": "^3.10.3",
-    "pretty-quick": "^4.2.2",
-    "simple-git-hooks": "^2.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.85.0",
     "tsdown": "^0.23.13",
     "typescript": "^7.1.2",
-    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
-  "simple-git-hooks": {
-    "pre-commit": "npm run pretty-quick"
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
+  },
+  "engines": {
+    "node": ">=24.11.0"
   },
   "allowScripts": {
-    "simple-git-hooks": false,
     "fsevents": false
-  },
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.mts"
+  }
 }

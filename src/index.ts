@@ -63,23 +63,21 @@ export function validateMatches(
     // skip matches that are in the same group, if groups are defined
     if ((pA.group || pB.group) && pA.group === pB.group) return false;
 
-    return (
-      exclusions
-        // filter to exclusions of subjects that match pA
-        .filter((exclusion) => pA[exclusion.type] === exclusion.subject)
-        // reject pB if they have an excludedType of excludedValue
-        .every(
-          (exclusion) =>
-            pB[exclusion.excludedType] !== exclusion.excludedSubject,
-        )
-    );
+    return exclusions
+      // filter to exclusions of subjects that match pA
+      .filter((exclusion) => pA[exclusion.type] === exclusion.subject)
+      // reject pB if they have an excludedType of excludedValue
+      .every(
+        (exclusion) => pB[exclusion.excludedType] !== exclusion.excludedSubject,
+      );
   });
 }
 
 export function calculate(
   people: Person[],
   exclusionsOrOptions?:
-    { exclusions?: Exclusion[]; timeout?: number } | Exclusion[],
+    | { exclusions?: Exclusion[]; timeout?: number }
+    | Exclusion[],
 ): Person[] {
   if (people.length < 2) {
     return people.slice(0);
@@ -105,7 +103,6 @@ export function calculate(
     // slide each element over by one on buffer2.
     // we check the people array before this, and are mutating buffers for
     // performance, so it is safe to use a non-null assertion here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     buffer2.push(buffer2.shift()!);
   };
 

@@ -6,6 +6,5 @@ interface CustomMatchers<R = unknown> {
 }
 
 declare module "vitest" {
-  // eslint-disable-next-line
   interface Matchers<T = any> extends CustomMatchers<T> {}
 }

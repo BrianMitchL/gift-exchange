@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { Exclusion, Person } from "../src";
+import type { Exclusion, Person } from "../src";
 
 expect.extend({
   toBeValidDerangement(
