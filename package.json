@@ -63,5 +63,9 @@
   },
   "simple-git-hooks": {
     "pre-commit": "npm run pretty-quick"
+  },
+  "allowScripts": {
+    "simple-git-hooks": false,
+    "fsevents": false
   }
 }
