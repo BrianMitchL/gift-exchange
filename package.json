@@ -30,6 +30,8 @@
     "build": "tsdown",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "typecheck": "tsc --noEmit",
@@ -41,12 +43,15 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "tsdown": "^0.23.13",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern"
+    "*": "oxfmt --no-error-on-unmatched-pattern",
+    "*.{js,ts,mjs,cjs}": "npm run lint"
   },
   "engines": {
     "node": ">=24.11.0"

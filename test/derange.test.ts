@@ -7,7 +7,7 @@ import {
 } from "../src";
 
 const personArrayOfLength = (length: number): Person[] =>
-  new Array(length).fill(true).map((_, i) => ({ name: "" + (i + 1) }));
+  Array.from({ length }, (_, i) => ({ name: "" + (i + 1) }));
 
 describe("validateMatches", () => {
   it("marks empty arrays as valid", () => {
@@ -345,7 +345,7 @@ describe("calculate", () => {
       },
     ];
 
-    expect(() => calculate(input, exclusions)).toThrowError();
+    expect(() => calculate(input, exclusions)).toThrow("No combinations found");
     expect(() => calculate(input, exclusions)).not.toBeValidDerangement(input);
   });
 
@@ -368,7 +368,9 @@ describe("calculate", () => {
 
     const start = Date.now();
 
-    expect(() => calculate(input, { exclusions, timeout: 10 })).toThrowError();
+    expect(() => calculate(input, { exclusions, timeout: 10 })).toThrow(
+      "No combinations found",
+    );
     expect(() =>
       calculate(input, { exclusions, timeout: 10 }),
     ).not.toBeValidDerangement(input);
