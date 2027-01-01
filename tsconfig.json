@@ -1,23 +1,19 @@
 {
-  "include": ["src", "types"],
   "compilerOptions": {
-    "target": "es2017",
-    "module": "nodenext",
-    "lib": ["es2017"],
-    "declaration": true,
-    "declarationDir": "dist",
-    "sourceMap": true,
-    "rootDir": "./src",
+    "target": "esnext",
+    "lib": ["es2023"],
+    "moduleDetection": "force",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "types": ["node"],
     "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "nodenext",
-    "listEmittedFiles": false,
-    "listFiles": false,
-    "pretty": true,
-    "esModuleInterop": true,
-    "noEmit": true
-  }
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
 }

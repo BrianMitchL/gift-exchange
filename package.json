@@ -15,49 +15,39 @@
     "url": "git+https://github.com/BrianMitchL/gift-exchange.git"
   },
   "type": "module",
-  "main": "dist/giftexchange.cjs.js",
-  "module": "dist/giftexchange.esm.js",
   "exports": {
-    "./package.json": "./package.json",
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/giftexchange.esm.js",
-      "require": "./dist/giftexchange.cjs.js"
-    }
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
   },
   "typings": "dist/index.d.ts",
   "files": [
     "dist"
   ],
   "engines": {
-    "node": ">=18.18"
+    "node": ">=24.11.0"
   },
   "scripts": {
-    "start": "rollup -c rollup.config.mjs --watch",
-    "build": "rollup -c rollup.config.mjs",
+    "start": "tsdown --watch",
+    "build": "tsdown",
     "lint": "eslint \"**/*.ts\"",
-    "prebuild": "rimraf dist",
     "prettier": "prettier --write \"**/*.{js,mjs,ts,md,yml}\"",
     "pretty-quick": "pretty-quick --staged",
     "test": "vitest",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@rollup/plugin-node-resolve": "^16.1.0",
-    "@rollup/plugin-terser": "^1.1.0",
-    "@rollup/plugin-typescript": "^12.4.0",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.3.0",
     "prettier": "^3.10.3",
     "pretty-quick": "^4.2.2",
-    "rimraf": "^6.1.7",
-    "rollup": "^4.71.1",
     "simple-git-hooks": "^2.14.0",
-    "typescript": "^6.0.3",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
@@ -67,5 +57,8 @@
   "allowScripts": {
     "simple-git-hooks": false,
     "fsevents": false
-  }
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts"
 }
