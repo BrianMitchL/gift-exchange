@@ -19,5 +19,10 @@ export default defineConfig({
       minify: true,
     },
   },
-  publint: true,
+  publint: {
+    level: "error",
+  },
+  attw: {
+    level: "error",
+  },
 });

@@ -39,6 +39,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
