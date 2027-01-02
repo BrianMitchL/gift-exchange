@@ -19,4 +19,5 @@ export default defineConfig({
       minify: true,
     },
   },
+  publint: true,
 });
