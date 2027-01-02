@@ -1,13 +1,24 @@
 name: CI
-on: [push]
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_call:
+
 jobs:
   build:
-    name: Build and test on Node ${{ matrix.node }}
+    name: Check, build, and test on Node ${{ matrix.node }}
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node: ["20", "22", "24"]
+        node: ["24", "26"]
 
     steps:
       - name: Checkout repo
@@ -21,11 +32,14 @@ jobs:
       - name: Install deps
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Lint
         run: npm run lint
 
       - name: Check Formatting
-        run: npm run prettier -- --check
+        run: npm run fmt:check
 
       - name: Build
         run: npm run build

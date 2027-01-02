@@ -14,7 +14,7 @@ npm i gift-exchange
 
 ## Usage
 
-The library ships CommonJS, ES module, and UMD builds. The UMD build makes the
+The library ships ES Module and UMD builds. The UMD build makes the
 library available with the `GiftExchange` name.
 
 ### `calculate`
